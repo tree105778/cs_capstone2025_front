@@ -345,6 +345,15 @@
   object-fit: cover;
 }
 
+/* Canvas styling for WebGPU renderer */
+.lighting-image canvas,
+.space-image canvas,
+.furniture-image canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .lighting-controls-container {
   width: 487px;
   flex-shrink: 0;

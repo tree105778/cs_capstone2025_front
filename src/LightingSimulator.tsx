@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './LightingSimulator.css';
-import ImageViewer from './components/ImageViewer';
+import WebGPURenderer from './components/WebGPURenderer';
 import RightPanel from './components/RightPanel';
 import LightingControls from './components/LightingControls';
 import SpaceControls from './components/SpaceControls';
@@ -14,9 +14,6 @@ import type {
   TimeOfDay,
   FurnitureType,
 } from './types/lightingSimulator.types';
-
-// 3D view placeholder - replace with actual 3D visualization image
-const imgFrame1 = '/placeholder-3d-view.svg';
 
 // Icon paths
 const imgIcBaselinePlus = '/plus-icon.svg';
@@ -141,19 +138,10 @@ export default function LightingSimulator() {
   return (
     <div className="simulator-container">
       <div className="simulator-layout">
-        {/* Left side - Image (Shared) */}
-        <ImageViewer
-          className={`${activeTab}-image-wrapper`}
-          imageClassName={`${activeTab}-image`}
-          src={imgFrame1}
-          alt={`${activeTab} visualization`}
-          opacity={activeTab === 'space' ? imageOpacity : 1}
-          onClick={
-            activeTab === 'space'
-              ? () => setImageOpacity(imageOpacity === 1 ? 0.3 : 1)
-              : undefined
-          }
-        />
+        {/* Left side - WebGPU Renderer */}
+        <div className={`${activeTab}-image-wrapper`} style={{ opacity: activeTab === 'space' ? imageOpacity : 1 }}>
+          <WebGPURenderer className={`${activeTab}-image`} />
+        </div>
 
         {/* Right side - Title, Tabs, and Controls */}
         <RightPanel activeTab={activeTab} onTabChange={setActiveTab}>
