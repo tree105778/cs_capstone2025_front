@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ResourceManager } from '../graphics-core/ResourceManager';
 import { World } from '../graphics-core/World';
-import { RendererTEST } from '../graphics-core/Renderer_TEST';
+// import { RendererTEST } from '../graphics-core/Renderer_TEST';
+import { Renderer } from '../graphics-core/Renderer';
 
 interface WebGPURendererProps {
   className?: string;
@@ -15,7 +16,7 @@ export default function WebGPURenderer({
   height = 450,
 }: WebGPURendererProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const rendererRef = useRef<RendererTEST | null>(null);
+  const rendererRef = useRef<Renderer | null>(null);
   const worldRef = useRef<World | null>(null);
   const animationFrameRef = useRef<number | null>(null);
 
@@ -51,7 +52,7 @@ export default function WebGPURenderer({
 
         // Create world and renderer
         const world = new World();
-        const renderer = new RendererTEST(adapter, device, canvas);
+        const renderer = new Renderer(adapter, device, canvas);
 
         // Load assets (same as main.ts)
         const fileNamesToLoad: string[] = [
